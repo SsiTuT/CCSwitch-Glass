@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild video.js --bundle --format=iife --global-name=CCGVideo --target=chrome122 --minify --legal-comments=inline --outfile=../extension/decoder.js"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "mediabunny": "1.66.8"
+  }
+}

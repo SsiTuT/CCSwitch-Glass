@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "CC Switch · 雾屿",
+  "description": "本地壁纸、玻璃质感、圆角与布局间距。仅作用于 CC Switch 主窗口。",
+  "version": "2.2.0",
+  "background": { "service_worker": "catalog-worker.js" },
+  "permissions": ["storage"],
+  "content_scripts": [{
+    "matches": ["http://tauri.localhost/*", "https://tauri.localhost/*"],
+    "css": ["glass.css"],
+    "js": ["folder.js", "decoder.js", "library.js", "gallery.js", "wallpaper.js", "glass.js"],
+    "run_at": "document_end"
+  }]
+}

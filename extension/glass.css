@@ -1,0 +1,131 @@
+/* Only the main CC Switch shell. Keep the tray, portals, switch geometry and mode colors intact. */
+html[data-ccg=on] #root > .h-screen:has(> #content-area) {
+  --ccg-paper: 250 252 255;
+  --ccg-card: 255 255 255;
+  --ccg-edge: rgb(255 255 255 / .66);
+  --ccg-depth: 0 3px 12px rgb(32 51 97 / .055), inset 0 1px 0 rgb(255 255 255 / .24);
+  --ccg-shade: rgb(var(--ccg-paper) / var(--ccg-veil));
+  --ccg-glass: rgb(var(--ccg-card) / var(--ccg-fill));
+  --ccg-frost: blur(var(--ccg-blur)) saturate(120%);
+  --ccg-accent: var(--ccg-day);
+  --ccg-title: #17304a;
+  --text-1: var(--ccg-title);
+  --text-2: #344962;
+  --text-3: #485971;
+  --action-bg: var(--ccg-accent);
+  --action-hover: color-mix(in srgb, var(--ccg-accent) 85%, black);
+  --action-text: var(--ccg-day);
+  --action-soft: color-mix(in srgb, var(--ccg-accent) 12%, white);
+  --bg-selected: rgb(255 255 255 / .8);
+  --bg-subtle: rgb(244 249 255 / .64);
+  background: linear-gradient(var(--ccg-shade), var(--ccg-shade)),
+              var(--ccg-wall) center var(--ccg-y) / cover no-repeat, #d9e5f3 !important;
+}
+html.dark[data-ccg=on] #root > .h-screen:has(> #content-area) {
+  --ccg-paper: 6 12 28;
+  --ccg-card: 20 26 44;
+  --ccg-edge: rgb(255 255 255 / .15);
+  --ccg-shade: rgb(var(--ccg-paper) / calc(.38 + .62 * var(--ccg-veil)));
+  --ccg-depth: 0 4px 16px rgb(4 10 27 / .12), inset 0 1px 0 rgb(255 255 255 / .05);
+  --ccg-title: #f6f9ff;
+  --text-2: #dee6f5;
+  --text-3: #ccd7e7;
+  --action-text: var(--ccg-night);
+  --action-soft: color-mix(in srgb, var(--ccg-night) 12%, transparent);
+  --bg-selected: rgb(205 228 255 / .18);
+  --bg-subtle: rgb(148 169 204 / .14);
+}
+/* A fixed, aligned copy gives the isolated main stacking context its own backdrop. */
+html[data-ccg=on] #content-area {
+  background: linear-gradient(var(--ccg-shade), var(--ccg-shade)) fixed,
+              var(--ccg-wall) center var(--ccg-y) / cover no-repeat fixed, #d9e5f3 !important;
+}
+html[data-ccg=on] #root nav.bg-sidebar:has(+ #content-area) {
+  background: rgb(var(--ccg-card) / calc(.08 + .85 * var(--ccg-fill))) !important;
+  backdrop-filter: var(--ccg-frost);
+  border-color: var(--ccg-edge);
+}
+html[data-ccg=on] #content-area header.border-b {
+  background-color: rgb(var(--ccg-card) / calc(var(--ccg-fill) * .64)) !important;
+  border-color: var(--ccg-edge);
+  backdrop-filter: var(--ccg-frost);
+}
+html[data-ccg=on] #root nav.bg-sidebar :is([data-tour=apps], .flex-col:has(> button[data-tour^="nav-"])) {
+  row-gap: var(--ccg-nav);
+}
+html[data-ccg=on] #root nav.bg-sidebar button[aria-current=page] {
+  background: var(--bg-selected) !important;
+  color: var(--action-text);
+  box-shadow: var(--ccg-depth);
+}
+html[data-ccg=on] #root :is(nav.bg-sidebar, #content-area) :is(
+  button.rounded-control, input.rounded-control, [role=tab].rounded-control,
+  [data-tour=mode-tabs], [data-tour=mode-tabs] > *
+) { border-radius: var(--ccg-pill) !important; }
+html[data-ccg=on] #content-area [data-tour=mode-tabs] {
+  gap: var(--ccg-segment) !important;
+  background-color: rgb(var(--ccg-card) / calc(.12 + .52 * var(--ccg-fill))) !important;
+  backdrop-filter: var(--ccg-frost);
+  box-shadow: inset 0 0 0 1px var(--ccg-edge);
+}
+html[data-ccg=on] #content-area :is(.rounded-panel.bg-surface, [data-tour=provider-card]) {
+  background-color: var(--ccg-glass) !important;
+  border-radius: var(--ccg-round) !important;
+  backdrop-filter: var(--ccg-frost);
+  box-shadow: var(--ccg-depth);
+}
+html[data-ccg=on] #content-area .rounded-panel.bg-surface.border-border {
+  border-color: var(--ccg-edge);
+}
+html[data-ccg=on] #content-area [data-tour=provider-card]:is(.bg-direct-soft,.bg-route-soft,.bg-stack-soft) {
+  background-image: linear-gradient(var(--ccg-active),var(--ccg-active));
+}
+html[data-ccg=on] #content-area [data-tour=provider-card].bg-direct-soft {
+  --ccg-active: color-mix(in srgb,var(--direct-fill) 10%, transparent);
+}
+html[data-ccg=on] #content-area [data-tour=provider-card].bg-route-soft {
+  --ccg-active: color-mix(in srgb,var(--route-fill) 10%, transparent);
+}
+html[data-ccg=on] #content-area [data-tour=provider-card].bg-stack-soft {
+  --ccg-active: color-mix(in srgb,var(--stack-fill) 10%, transparent);
+}
+html[data-ccg=on] #content-area [data-tour=provider-card].bg-surface:hover {
+  border-color: var(--action-text);
+  background-color: rgb(var(--ccg-card) / calc(.14 + .86 * var(--ccg-fill))) !important;
+}
+html[data-ccg=on] #content-area .space-y-2 > :has(> [data-tour=provider-card]) ~ :has(> [data-tour=provider-card]),
+html[data-ccg=on] #content-area .space-y-2 > [data-tour=provider-card] ~ [data-tour=provider-card] {
+  margin-block-start: var(--ccg-gap) !important;
+}
+html[data-ccg=on] #content-area [data-tour=provider-card] > .min-h-card {
+  padding-block: var(--ccg-pad) !important;
+}
+@media (forced-colors: active) {
+  html[data-ccg=on] #root > .h-screen:has(> #content-area) { background: Canvas !important; }
+}
+html[data-ccg=on][data-ccg-no-blur] #root > .h-screen:has(> #content-area) {
+  --ccg-frost:none;
+}
+#ccg-film { display:none; }
+@media (forced-colors: none) {
+  html[data-ccg=on][data-ccg-film] #root > .h-screen:has(> #content-area) {
+    isolation:isolate;
+  }
+  html[data-ccg=on][data-ccg-film] #ccg-film {
+    display:block;
+    pointer-events:none;
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    overflow:hidden;
+  }
+  #ccg-film canvas {
+    width:100%;height:100%;object-fit:cover;object-position:center var(--ccg-y);
+    max-width:none;max-height:none;display:block;
+  }
+  #ccg-film::after {content:"";position:absolute;inset:0;background:var(--ccg-shade)}
+  html[data-ccg=on][data-ccg-film] #content-area {
+    background:transparent !important;
+    isolation:auto !important;
+  }
+}

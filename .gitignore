@@ -1,0 +1,13 @@
+node_modules/
+bin/
+obj/
+test-profile/
+.vs/
+.env*
+*.log
+Gallery.html
+profile-mode.txt
+profile-out.txt
+*.mp4
+*.webm
+!test/sample.webm
